@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Empréstimo Fácil – Seu Empréstimo Seguro e Rápido</title>
+  <meta name="description" content="Solicite seu empréstimo com segurança, transparência e condições flexíveis. Simule e entre em contato conosco!" />
+  <style>
+    /* Reset e base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f8fb;
+      color: #2c3e50;
+      margin: 0;
+      padding: 0 16px 40px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a {
+      color: #1a73e8;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a:hover, a:focus {
+      color: #155ab6;
+      outline: none;
+      text-decoration: underline;
+    }
+    header {
+      background-color: #1a73e8;
+      color: white;
+      padding: 28px 16px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+      margin-bottom: 36px;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 2.8rem;
+      line-height: 1.1;
+      font-weight: 700;
+    }
+    header p {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+    main {
+      max-width: 900px;
+      margin: 0 auto 60px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      padding: 32px 32px 48px;
+    }
+    h2 {
+      color: #1a73e8;
+      font-weight: 700;
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      border-bottom: 3px solid #1a73e8;
+      padding-bottom: 8px;
+    }
+    h3 {
+      margin-bottom: 16px;
+      color: #1a73e8;
+      font-weight: 600;
+      font-size: 1.4rem;
+    }
+    p {
+      font-size: 1.15rem;
+      color: #34495e;
+      margin-bottom: 20px;
+    }
+    /* Formulário */
+    form {
+      max-width: 100%;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.1rem;
+      color: #2c3e50;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1.1rem;
+      border: 1.8px solid #bdc3c7;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      transition: border-color 0.3s ease;
+    }
+    input[type="number"]:focus {
+      outline: none;
+      border-color: #1a73e8;
+      box-shadow: 0 0 8px #a8c8ffaa;
+    }
+    button[type="submit"] {
+      background-color: #1a73e8;
+      border: none;
+      padding: 14px 28px;
+      color: white;
+      font-size: 1.2rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background-color 0.3s ease;
+      display: inline-block;
+    }
+    button[type="submit"]:hover,
+    button[type="submit"]:focus {
+      background-color: #155ab6;
+      outline: none;
+    }
+    #resultado {
+      margin-top: 24px;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #1a73e8;
+      background: #e4f0ff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: inset 0 0 12px #c3d9ff;
+    }
+    /* FAQ */
+    .faq-item {
+      margin-bottom: 18px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px #c8d3db;
+      background: #f9fcff;
+    }
+    .faq-question {
+      background-color: #1a73e8;
+      color: white;
+      padding: 14px 20px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.15rem;
+      border: none;
+      width: 100%;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+      transition: background-color 0.3s ease;
+    }
+    .faq-question:hover,
+    .faq-question:focus {
+      background-color: #155ab6;
+      outline: none;
+    }
+    .faq-question svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.3s ease;
+    }
+    .faq-question[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+    .faq-answer {
+      padding: 18px 20px;
+      font-size: 1.1rem;
+      color: #34495e;
+      background: white;
+      display: none;
+      line-height: 1.5;
+    }
+    .faq-answer.show {
+      display: block;
+    }
+    /* Contato */
+    #contato {
+      background-color: #f9f9f9;
+      padding: 40px 32px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    #contato h2 {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .contato-info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 30px;
+      font-size: 1.1rem;
+      color: #34495e;
+    }
+    .contato-info div {
+      flex: 1 1 260px;
+      min-width: 260px;
+    }
+    .contato-info strong {
+      color: #1a73e8;
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    /* Footer */
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #888;
+      margin-top: 40px;
+      user-select: none;
+    }
+    /* Responsividade */
+    @media (max-width: 640px) {
+      main {
+        padding: 24px 16px 36px;
+      }
+      .contato-info {
+        flex-direction: column;
+        align-items: center;
+      }
+      .contato-info div {
+        min-width: auto;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Empréstimo Fácil</h1>
+  <p>Seu Empréstimo Seguro, Transparente e Rápido</p>
+</header>
+
+<main>
+
+  <!-- Quem Somos -->
+  <section aria-labelledby="section-about">
+    <h2 id="section-about">Quem Somos</h2>
+    <p>
+      Com mais de 10 anos de experiência no mercado financeiro, a Empréstimo Fácil é sua parceira ideal para conseguir crédito de forma rápida, segura e transparente.
+    </p>
+    <p>
+      Nosso time é formado por especialistas dedicados a encontrar a melhor solução para você, sempre prezando pela ética e clareza durante todo o processo.
+    </p>
+  </section>
+
+  <!-- Simulador -->
+  <section aria-labelledby="section-simulador">
+    <h2 id="section-simulador">Simulador de Empréstimo</h2>
+    <form id="simulador-form" aria-describedby="simulador-desc" novalidate>
+      <p id="simulador-desc">Informe o valor desejado e o prazo para pagamento para simular suas parcelas.</p>
+
+      <label for="valor">Valor do empréstimo (R$):</label>
+      <input
+        type="number"
+        id="valor"
+        name="valor"
+        placeholder="Ex: 10000"
+        min="1000"
+        max="50000"
+        step="100"
+        required
+        aria-required="true"
+        aria-describedby="valor-error"
+      />
+      <span id="valor-error" role="alert" style="color: #d32f2f; display:none;"></span>
+
+      <label for="prazo">Prazo em meses:</label>
+      <input
+        type="number"
+        id="prazo"
+        name="prazo"
+        placeholder="Ex: 12"
+        min="3"
+        max="60"
+        step="1"
+        required
+        aria-required="true"
+        aria-describedby="prazo-error"
+      />
+      <span id="prazo-error" role="alert" style="color: #d32f2f; display:none;"></span>
+
+      <button type="submit" aria-label="Calcular empréstimo">Calcular</button>
+    </form>
+
+    <div id="resultado" aria-live="polite" aria-atomic="true" style="display:none;"></div>
+  </section>
+
+  <!-- FAQ -->
+  <section aria-labelledby="section-faq">
+    <h2 id="section-faq">Perguntas Frequentes</h2>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false" aria-controls="faq1" id="faq1-btn" aria-describedby="faq1-desc">
+        Qual o prazo máximo para pagamento?
+        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div id="faq1" class="faq-answer" aria-hidden="true" role="region" aria-labelledby="faq1-btn" tabindex="0">
+        <p id="faq1-desc">
+          O prazo máximo para pagamento é de até 60 meses, dependendo do valor solicitado e da análise de crédito realizada.
+        </p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false" aria-controls="faq2" id="faq2-btn" aria-describedby="faq2-desc">
+        Quais documentos são necessários?
+        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div id="faq2" class="faq-answer" aria-hidden="true" role="region" aria-labelledby="faq2-btn" tabindex="0">
+        <p id="faq2-desc">
+          São necessários RG ou CNH, comprovante de residência atualizado e comprovante de renda dos últimos 3 meses.
+        </p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false" aria-controls="faq3" id="faq3-btn" aria-describedby="faq3-desc">
+        Como faço para solicitar o empréstimo?
+        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div id="faq3" class="faq-answer" aria-hidden="true" role="region" aria-labelledby="faq3-btn" tabindex="0">
+        <p id="faq3-desc">
+          Após simular seu empréstimo, entre em contato conosco pelo telefone ou e-mail para receber atendimento personalizado.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato" aria-labelledby="section-contact">
+    <h2 id="section-contact">Contato</h2>
+    <p style="text-align:center; max-width: 600px; margin: 0 auto 36px; font-size: 1.2rem; color: #34495e;">
+      Estamos prontos para ajudar! Entre em contato pelos canais abaixo:
+    </p>
+    <div class="contato-info">
+      <div>
+        <strong>Telefone</strong>
+        <a href="tel:+5516997633427" aria-label="Ligue para nosso telefone">(16) 99763-3427</a>
+      </div>
+      <div>
+        <strong>E-mail</strong>
+        <a href="mailto:contato@emprestimofacil.com" aria-label="Envie um e-mail para nosso contato">contato@emprestimofacil.com</a>
+      </div>
+      <div>
+        <strong>Endereço</strong>
+        Rua das Finanças, 123, São Paulo - SP
+      </div>
+      <div>
+        <strong>Horário de atendimento</strong>
+        Segunda a sexta, das 9h às 18h
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2025 Empréstimo Fácil. Todos os direitos reservados.
+</footer>
+
+<script>
+  // FAQ toggle acessível
+  document.querySelectorAll('.faq-question').forEach(button => {
+    button.addEventListener('click', () => {
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', !expanded);
+      const answer = document.getElementById(button.getAttribute('aria-controls'));
+      if (answer) {
+        if (expanded) {
+          answer.classList.remove('show');
+          answer.setAttribute('aria-hidden', 'true');
+        } else {
+          answer.classList.add('show');
+          answer.setAttribute('aria-hidden', 'false');
+        }
+      }
+    });
+  });
+
+  // Formulário de simulação com cálculo
+  const form = document.getElementById('simulador-form');
+  const resultado = document.getElementById('resultado');
+
+  const valorInput = document.getElementById('valor');
+  const prazoInput = document.getElementById('prazo');
+  const valorError = document.getElementById('valor-error');
+  const prazoError = document.getElementById('prazo-error');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+
+    // Reset mensagens de erro
+    valorError.style.display = 'none';
+    prazoError.style.display = 'none';
+    valorInput.setAttribute('aria-invalid', 'false');
+    prazoInput.setAttribute('aria-invalid', 'false');
+
+    let valor = parseFloat(valorInput.value);
+    let prazo = parseInt(prazoInput.value);
+
+    let valid = true;
+
+    if (isNaN(valor) || valor < 1000 || valor > 50000) {
+      valorError.textContent = 'Por favor, informe um valor entre R$ 1.000 e R$ 50.000.';
+      valorError.style.display = 'block';
+      valorInput.setAttribute('aria-invalid', 'true');
+      valid = false;
+    }
+
+    if (isNaN(prazo) || prazo < 3 || prazo > 60) {
+      prazoError.textContent = 'Por favor, informe um prazo entre 3 e 60 meses.';
+      prazoError.style.display = 'block';
+      prazoInput.setAttribute('aria-invalid', 'true');
+      valid = false;
+    }
+
+    if (!valid) {
+      resultado.style.display = 'none';
+      return;
+    }
+
+    // Simulação realista:
+    // Supondo taxa mensal fixa de 1.5% (juros compostos)
+    const taxaJurosMes = 0.015;
+
+    // Fórmula da parcela fixa (PMT) - financiamento com juros compostos:
+    // PMT = P * [i * (1+i)^n] / [(1+i)^n -1]
+    const parcela = valor * (taxaJurosMes * Math.pow(1 + taxaJurosMes, prazo)) / (Math.pow(1 + taxaJurosMes, prazo) - 1);
+
+    resultado.style.display = 'block';
+    resultado.textContent = `Para um empréstimo de R$ ${valor.toFixed(2).replace('.', ',')} em ${prazo} meses, a parcela mensal será de aproximadamente R$ ${parcela.toFixed(2).replace('.', ',')}.`;
+
+    // Scroll suave para resultado
+    resultado.scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
